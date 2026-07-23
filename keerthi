@@ -1,0 +1,13 @@
+np.random.seed(42)
+samples = 200
+time = np.linspace(0, 8, samples)
+
+signal_1 = np.sin(2 * time)
+signal_2 = np.sign(np.sin(3 * time))
+signal_3 = np.random.laplace(size=samples)
+
+S = np.c_[signal_1, signal_2, signal_3]
+S += 0.2 * np.random.normal(size=S.shape)
+
+A = np.array([[1, 1, 1], [0.5, 2, 1], [1.5, 1, 2]])
+X = S.dot(A.T)
